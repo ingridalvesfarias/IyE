@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Isaac e Emily · 18.04.2027</title>
+    <meta name="description" content="Convite de casamento de Isaac e Emily — 18 de abril de 2027, Fortaleza.">
+    <meta name="theme-color" content="#B04A2A">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Isaac e Emily — Convite de casamento">
+    <meta property="og:description" content="18 de abril de 2027 · Fortaleza, CE">
+    <meta property="og:image" content="assets/1.jpeg">
+
+    <link rel="icon" type="image/jpeg" href="assets/favicon.jpeg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Great+Vibes&family=Marcellus&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="locked">
+    <noscript>
+        <style>
+            .intro {
+                display: none
+            }
+
+            body.locked {
+                overflow: auto;
+                height: auto
+            }
+
+            .invite {
+                opacity: 1
+            }
+        </style>
+    </noscript>
+
+    <!-- Música via YouTube (apenas áudio) -->
+    <div id="yt-audio" class="yt-audio" aria-hidden="true"></div>
+
+    <!-- ===================== SPRITES SVG (flores e aquarela) ===================== -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <!-- Flor seca branca do buquê da carta -->
+            <g id="dryflower">
+                <g fill="#F6EEDF" stroke="#CDB890" stroke-width=".35">
+                    <ellipse id="dp" cx="0" cy="-6.6" rx="2.1" ry="6" />
+                    <use href="#dp" transform="rotate(30)" />
+                    <use href="#dp" transform="rotate(60)" />
+                    <use href="#dp" transform="rotate(90)" />
+                    <use href="#dp" transform="rotate(120)" />
+                    <use href="#dp" transform="rotate(150)" />
+                    <use href="#dp" transform="rotate(180)" />
+                    <use href="#dp" transform="rotate(210)" />
+                    <use href="#dp" transform="rotate(240)" />
+                    <use href="#dp" transform="rotate(270)" />
+                    <use href="#dp" transform="rotate(300)" />
+                    <use href="#dp" transform="rotate(330)" />
+                </g>
+                <g fill="#FCF8EF" stroke="#D9C8A4" stroke-width=".3" transform="rotate(15) scale(.78)">
+                    <use href="#dp" />
+                    <use href="#dp" transform="rotate(30)" />
+                    <use href="#dp" transform="rotate(60)" />
+                    <use href="#dp" transform="rotate(90)" />
+                    <use href="#dp" transform="rotate(120)" />
+                    <use href="#dp" transform="rotate(150)" />
+                    <use href="#dp" transform="rotate(180)" />
+                    <use href="#dp" transform="rotate(210)" />
+                    <use href="#dp" transform="rotate(240)" />
+                    <use href="#dp" transform="rotate(270)" />
+                    <use href="#dp" transform="rotate(300)" />
+                    <use href="#dp" transform="rotate(330)" />
+                </g>
+                <circle r="2.7" fill="#C9A566" />
+                <circle r="1.2" fill="#8E6A33" />
+            </g>
+
+            <!-- Aquarela: gradientes, filtro e peças -->
+            <linearGradient id="gPetal" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#F6CDB5" />
+                <stop offset=".55" stop-color="#E58E6C" />
+                <stop offset="1" stop-color="#C4573A" />
+            </linearGradient>
+            <linearGradient id="gPetal2" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#FBE3D2" />
+                <stop offset="1" stop-color="#EDA17F" />
+            </linearGradient>
+            <linearGradient id="gLeafOlive" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#7C8B5B" />
+                <stop offset="1" stop-color="#55673F" />
+            </linearGradient>
+            <linearGradient id="gLeafRust" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#C98A5E" />
+                <stop offset="1" stop-color="#A0502C" />
+            </linearGradient>
+            <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3" result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d" />
+                <feGaussianBlur in="d" stdDeviation=".5" />
+            </filter>
+
+            <path id="wpetal" d="M0 0 C-16 -18 -13 -44 0 -47 C13 -44 16 -18 0 0Z" />
+            <g id="leaf">
+                <path d="M0 0 C9 -12 10 -30 0 -46 C-10 -30 -9 -12 0 0Z" />
+                <path d="M0 -2 L0 -38" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8" />
+            </g>
+
+            <g id="wflower">
+                <g opacity=".93" fill="url(#gPetal)">
+                    <use href="#wpetal" />
+                    <use href="#wpetal" transform="rotate(40)" />
+                    <use href="#wpetal" transform="rotate(80)" />
+                    <use href="#wpetal" transform="rotate(120)" />
+                    <use href="#wpetal" transform="rotate(160)" />
+                    <use href="#wpetal" transform="rotate(200)" />
+                    <use href="#wpetal" transform="rotate(240)" />
+                    <use href="#wpetal" transform="rotate(280)" />
+                    <use href="#wpetal" transform="rotate(320)" />
+                </g>
+                <g opacity=".85" fill="url(#gPetal2)" transform="rotate(20) scale(.62)">
+                    <use href="#wpetal" />
+                    <use href="#wpetal" transform="rotate(40)" />
+                    <use href="#wpetal" transform="rotate(80)" />
+                    <use href="#wpetal" transform="rotate(120)" />
+                    <use href="#wpetal" transform="rotate(160)" />
+                    <use href="#wpetal" transform="rotate(200)" />
+                    <use href="#wpetal" transform="rotate(240)" />
+                    <use href="#wpetal" transform="rotate(280)" />
+                    <use href="#wpetal" transform="rotate(320)" />
+                </g>
+                <circle r="7" fill="#9E3E22" opacity=".85" />
+                <circle r="3.6" fill="#E6B068" />
+            </g>
+
+            <g id="floral-art" filter="url(#wc)">
+                <use href="#leaf" fill="url(#gLeafOlive)" transform="translate(40,232) rotate(-32) scale(1.7)" />
+                <use href="#leaf" fill="url(#gLeafRust)" transform="translate(104,48) rotate(22) scale(1.5)" />
+                <use href="#leaf" fill="url(#gLeafOlive)" transform="translate(150,214) rotate(62) scale(1.6)" />
+                <use href="#leaf" fill="url(#gLeafRust)" transform="translate(18,124) rotate(-72) scale(1.4)" />
+                <use href="#leaf" fill="url(#gLeafOlive)" transform="translate(92,266) rotate(6) scale(1.3)" />
+                <use href="#leaf" fill="url(#gLeafOlive)" transform="translate(62,20) rotate(-18) scale(1.1)" />
+                <use href="#wflower" transform="translate(88,94) scale(1.05) rotate(10)" />
+                <use href="#wflower" transform="translate(134,180) scale(.82) rotate(-15)" />
+                <use href="#wflower" transform="translate(40,188) scale(.6) rotate(25)" />
+                <circle cx="150" cy="96" r="4.5" fill="#B24A2C" />
+                <circle cx="160" cy="108" r="3.6" fill="#C25A38" />
+                <circle cx="146" cy="112" r="3" fill="#A83F22" />
+                <circle cx="26" cy="64" r="3.4" fill="#B24A2C" />
+                <circle cx="34" cy="74" r="2.8" fill="#C25A38" />
+            </g>
+        </defs>
+    </svg>
+
+    <!-- ===================== CARTA (INTRO) ===================== -->
+    <div class="intro" id="intro">
+        <button class="envelope" id="envelope" type="button" aria-label="Abrir convite de casamento de Isaac e Emily">
+            <span class="env__back"></span>
+
+            <span class="env__card">
+                <span class="card__in">
+                    <small>Convite de casamento</small>
+                    <strong>Isaac e Emily</strong>
+                    <em>18 · 04 · 2027</em>
+                </span>
+            </span>
+
+            <span class="env__pocket env__left"><i></i></span>
+            <span class="env__pocket env__right"><i></i></span>
+            <span class="env__pocket env__bottom"><i></i></span>
+
+            <span class="env__flap">
+                <span class="flap__face flap__front"><i></i></span>
+                <span class="flap__face flap__back"><i></i></span>
+            </span>
+
+            <!-- Buquê de flores secas -->
+            <svg class="env__bouquet" viewBox="0 0 120 400" aria-hidden="true">
+                <g fill="none" stroke="#8B8750" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M62 12 Q61 100 60 195 T46 352" />
+                    <path d="M90 34 Q80 110 60 195 T54 346" />
+                    <path d="M34 38 Q42 110 60 195 T70 358" />
+                    <path d="M64 62 Q62 125 60 195 T62 340" />
+                    <path d="M98 86 Q82 135 60 195 T42 350" />
+                    <path d="M26 82 Q40 140 60 195 T74 344" />
+                    <path d="M48 112 Q52 150 60 195 T66 362" />
+                    <path d="M82 122 Q72 160 60 195 T50 336" />
+                    <path d="M62 146 Q61 170 60 195 T58 355" />
+                </g>
+                <use href="#dryflower" transform="translate(62 12) rotate(0) scale(1.15)" />
+                <use href="#dryflower" transform="translate(90 34) rotate(10)" />
+                <use href="#dryflower" transform="translate(34 38) rotate(20) scale(1.05)" />
+                <use href="#dryflower" transform="translate(64 62) rotate(5) scale(1.2)" />
+                <use href="#dryflower" transform="translate(98 86) rotate(15) scale(.95)" />
+                <use href="#dryflower" transform="translate(26 82) rotate(8)" />
+                <use href="#dryflower" transform="translate(48 112) rotate(25) scale(1.1)" />
+                <use href="#dryflower" transform="translate(82 122) rotate(0) scale(.9)" />
+                <use href="#dryflower" transform="translate(62 146) rotate(12) scale(.85)" />
+            </svg>
+
+            <!-- Selo de cera com as iniciais -->
+            <svg class="env__seal" viewBox="0 0 100 100" aria-hidden="true">
+                <defs>
+                    <radialGradient id="waxG" cx="36%" cy="30%" r="80%">
+                        <stop offset="0" stop-color="#E4673F" />
+                        <stop offset=".5" stop-color="#C74A29" />
+                        <stop offset="1" stop-color="#8C2C12" />
+                    </radialGradient>
+                    <filter id="waxRough" x="-15%" y="-15%" width="130%" height="130%">
+                        <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n" />
+                        <feDisplacementMap in="SourceGraphic" in2="n" scale="7" />
+                    </filter>
+                </defs>
+                <g filter="url(#waxRough)">
+                    <circle cx="50" cy="50" r="42" fill="url(#waxG)" />
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="#F08A62" stroke-opacity=".35"
+                        stroke-width="1.4" />
+                </g>
+                <circle cx="50" cy="50" r="31" fill="none" stroke="#7E2610" stroke-opacity=".55" stroke-width="1.6"
+                    transform="translate(.9 .9)" />
+                <circle cx="50" cy="50" r="31" fill="none" stroke="#FF9F78" stroke-opacity=".5" stroke-width="1.6"
+                    transform="translate(-.9 -.9)" />
+                <circle cx="50" cy="50" r="31" fill="none" stroke="#C0451F" stroke-width="1.6" />
+                <g font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="34"
+                    text-anchor="middle" letter-spacing="-2">
+                    <text x="50.8" y="63.8" fill="#6E200C" fill-opacity=".6">IE</text>
+                    <text x="49.2" y="62.2" fill="#FFA680" fill-opacity=".55">IE</text>
+                    <text x="50" y="63" fill="#BD4021">IE</text>
+                </g>
+            </svg>
+        </button>
+
+        <p class="intro__hint">Toque para abrir</p>
+    </div>
+
+    <!-- ===================== CONVITE ===================== -->
+    <main class="invite" id="convite" inert>
+
+        <!-- FOTO DE CAPA + NOMES -->
+        <header class="hero">
+            <div class="photo photo--top reveal">
+                <img src="assets/1.jpeg" alt="Isaac e Emily">
+            </div>
+            <h1 class="names reveal" style="--d:.15s">Isaac e Emily</h1>
+        </header>
+
+        <!-- VERSÍCULO + MONOGRAMA + PLAYER -->
+        <section class="verse-block">
+            <p class="verse reveal">Para que todos vejam, e saibam, e considerem, e juntamente entendam que a mão do
+                Senhor fez isto, e o Santo de Israel o criou.</p>
+            <p class="verse-ref reveal" style="--d:.1s">Isaías 41:20</p>
+
+            <div class="verse-row reveal" style="--d:.15s">
+                <img class="floral floral--img" src="assets/flores.png" alt="" aria-hidden="true">
+
+                <img class="mono" src="assets/logo.png" alt="Monograma de Isaac e Emily">
+
+                <div class="player" id="player">
+                    <p class="player__label">Clique aqui</p>
+                    <div class="player__bar" id="p-bar" aria-hidden="true">
+                        <span class="player__fill" id="p-fill"></span>
+                        <span class="player__dot" id="p-dot"></span>
+                    </div>
+                    <div class="player__ctrl">
+                        <button type="button" id="p-loop" class="is-on" aria-label="Repetir" aria-pressed="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 2l4 4-4 4" />
+                                <path d="M3 11V9a3 3 0 0 1 3-3h15" />
+                                <path d="M7 22l-4-4 4-4" />
+                                <path d="M21 13v2a3 3 0 0 1-3 3H3" />
+                            </svg>
+                        </button>
+                        <button type="button" id="p-prev" aria-label="Voltar 10 segundos">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="19 20 9 12 19 4 19 20" />
+                                <line x1="5" y1="19" x2="5" y2="5" />
+                            </svg>
+                        </button>
+                        <button type="button" id="p-play" class="player__play" aria-label="Tocar ou pausar música">
+                            <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="8 5 19 12 8 19 8 5" />
+                            </svg>
+                            <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="6" y="5" width="4" height="14" />
+                                <rect x="14" y="5" width="4" height="14" />
+                            </svg>
+                        </button>
+                        <button type="button" id="p-next" aria-label="Avançar 10 segundos">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="5 4 15 12 5 20 5 4" />
+                                <line x1="19" y1="5" x2="19" y2="19" />
+                            </svg>
+                        </button>
+                        <button type="button" id="p-like" aria-label="Curtir" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTAGEM REGRESSIVA + DATA -->
+        <section class="count">
+            <p class="label reveal">Contagem regressiva</p>
+
+            <div class="cd reveal" style="--d:.1s" role="timer" aria-live="off">
+                <div class="cd-unit"><span class="cd-num" id="cd-dias">0</span><span class="cd-label">Dias</span></div>
+                <span class="cd-sep" aria-hidden="true">:</span>
+                <div class="cd-unit"><span class="cd-num" id="cd-horas">00</span><span class="cd-label">Horas</span>
+                </div>
+                <span class="cd-sep" aria-hidden="true">:</span>
+                <div class="cd-unit"><span class="cd-num" id="cd-min">00</span><span class="cd-label">Minutos</span>
+                </div>
+                <span class="cd-sep" aria-hidden="true">:</span>
+                <div class="cd-unit"><span class="cd-num" id="cd-seg">00</span><span class="cd-label">Segundos</span>
+                </div>
+            </div>
+
+            <p class="invite-text reveal" style="--d:.1s">Com a bênção de Deus, convidamos vocês para a cerimônia do
+                nosso casamento</p>
+
+            <p class="date reveal" style="--d:.15s">18.Abril.2027</p>
+            <p class="time reveal" style="--d:.2s">Domingo, às 16:00</p>
+
+            <a class="btn reveal" id="btn-rsvp" style="--d:.25s" href="#" target="_blank" rel="noopener">Confirmar
+                presença</a>
+        </section>
+
+        <!-- FOTO 2 + CERIMÔNIA E RECEPÇÃO -->
+        <section class="places">
+            <div class="photo reveal">
+                <img src="assets/2.jpeg" alt="Isaac e Emily" loading="lazy">
+            </div>
+
+            <div class="places__body">
+                <h2 class="script reveal">Cerimônia e Recepção</h2>
+
+                <div class="place reveal">
+                    <p class="place__tag">Cerimônia · 16:00</p>
+                    <p class="place__name">Paróquia Nossa Senhora das Graças</p>
+                    <p class="place__addr">Pirambu · Fortaleza</p>
+                    <a class="btn"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=Par%C3%B3quia+Nossa+Senhora+das+Gra%C3%A7as+Pirambu+Fortaleza"
+                        target="_blank" rel="noopener">Como chegar</a>
+                </div>
+
+                <div class="place reveal">
+                    <p class="place__tag">Recepção · 18:00</p>
+                    <p class="place__name">Marthas Buffet</p>
+                    <p class="place__addr">R. Álvaro de Alencar, 698 - Jacarecanga<br>Fortaleza - CE, 60311-750</p>
+                    <a class="btn"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=Marthas+buffet+R.+%C3%81lvaro+de+Alencar%2C+698+Jacarecanga+Fortaleza"
+                        target="_blank" rel="noopener">Como chegar</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRAJE -->
+        <section class="dress">
+            <div class="dress__body">
+                <img class="floral floral--img floral--r" src="assets/flores.png" alt="" aria-hidden="true">
+
+                <h2 class="script reveal">Traje</h2>
+                <p class="label reveal" style="--d:.05s">Esporte fino</p>
+                <p class="dress__text reveal" style="--d:.1s">
+                    Para celebrar conosco, o traje sugerido é esporte fino. Fiquem à vontade para escolher suas cores,
+                    com exceção do branco, off-white, champagne, bege e terracota.
+                </p>
+
+                <ul class="avoid reveal" style="--d:.15s" aria-label="Cores reservadas aos noivos">
+                    <li><i style="--c:#FFFFFF"></i><span>Branco</span></li>
+                    <li><i style="--c:#FAF4E9"></i><span>Off-white</span></li>
+                    <li><i style="--c:#F3E2C4"></i><span>Champagne</span></li>
+                    <li><i style="--c:#E7CFB8"></i><span>Bege</span></li>
+                    <li><i style="--c:#B04A2A"></i><span>Terracota</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- FOTO 3 + ENCERRAMENTO -->
+        <footer class="foot">
+            <div class="photo reveal">
+                <img src="assets/3.jpeg" alt="Isaac e Emily" loading="lazy">
+            </div>
+            <p class="foot__wait reveal">Esperamos por você!</p>
+            <p class="names names--foot reveal" style="--d:.08s">Isaac e Emily</p>
+            <p class="foot__date reveal" style="--d:.14s"><span>18</span><i>·</i><span>Abril</span><i>·</i><span>2027</span></p>
+            <img class="mono mono--sm reveal" style="--d:.2s" src="assets/logo.png" alt="Monograma de Isaac e Emily"
+                loading="lazy">
+        </footer>
+    </main>
+</body>
+
+</html>
